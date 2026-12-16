@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INOVE Confecção e Estamparia | Uniformes Escolares de Alta Qualidade</title>
+  <meta name="description" content="Uniformes escolares de alta qualidade para colégios e redes de ensino. Tecidos anti-pilling, modelagem conforto, personalização própria e entrega para todo o Brasil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-cream-soft: #F4EFE7;
+      --surface: #FFFFFF;
+      --navy: #132B69;
+      --navy-dark: #0D1F4D;
+      --emerald: #10B981;
+      --emerald-hover: #059669;
+      --gold: #C9A24B;
+      --text-main: #1F2937;
+      --text-muted: #5B6475;
+      --border-warm: #EAE4D9;
+      --shadow-card: 0 12px 32px rgba(19, 43, 105, 0.06);
+      --shadow-float: 0 14px 30px rgba(19, 43, 105, 0.14);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= FLOATING PILL HEADER (GLASSMORPHISM + SCROLLSPY) ================= */
+    .topbar-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .topbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(250, 248, 245, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(234, 228, 217, 0.9);
+      border-radius: 999px;
+      padding: 10px 14px 10px 20px;
+      box-shadow: 0 8px 28px rgba(19, 43, 105, 0.06);
+      transition: padding 0.28s var(--ease-out-expo), background 0.28s ease, box-shadow 0.28s ease;
+      pointer-events: auto;
+    }
+
+    .topbar.is-scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 12px 8px 18px;
+      box-shadow: 0 14px 36px rgba(19, 43, 105, 0.11);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border-warm);
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .brand-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #374151;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--emerald), var(--navy));
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border-warm);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* ================= BUTTONS WITH TEXT-ROLL & ICON ROTATION ================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.26s var(--ease-out-expo), box-shadow 0.26s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn--sm {
+      font-size: 0.86rem;
+      padding: 10px 18px;
+      gap: 8px;
+    }
+
+    .btn--primary {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn--primary:hover {
+      background: var(--emerald-hover);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.36);
+    }
+
+    .btn--outline {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn--outline:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(19, 43, 105, 0.2);
+    }
+
+    .btn__roll {
+      display: inline-flex;
+      flex-direction: column;
+      height: 1.3em;
+      line-height: 1.3em;
+      overflow: hidden;
+    }
+
+    .btn__roll span {
+      display: block;
+      transition: transform 0.34s var(--ease-out-expo);
+    }
+
+    .btn:hover .btn__roll span {
+      transform: translateY(-100%);
+    }
+
+    .btn__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      transition: transform 0.32s var(--ease-out-expo);
+    }
+
+    .btn--outline .btn__icon {
+      background: rgba(19, 43, 105, 0.08);
+    }
+
+    .btn--outline:hover .btn__icon {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn:hover .btn__icon--arrow {
+      transform: rotate(-45deg);
+    }
+
+    .btn:hover .btn__icon--wa {
+      transform: scale(1.1);
+    }
+
+    /* ================= HERO SECTION & LIVING AMBIENT BLOBS ================= */
+    .hero {
+      position: relative;
+      padding: 40px 0 34px;
+      overflow: hidden;
+    }
+
+    .hero-blobs {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.65;
+      will-change: transform;
+    }
+
+    .blob--emerald {
+      width: 380px;
+      height: 380px;
+      background: rgba(16, 185, 129, 0.16);
+      top: -80px;
+      right: 8%;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+
+    .blob--navy {
+      width: 340px;
+      height: 340px;
+      background: rgba(19, 43, 105, 0.09);
+      bottom: -90px;
+      left: 4%;
+      animation: drift 24s ease-in-out infinite alternate-reverse;
+    }
+
+    .blob--gold {
+      width: 280px;
+      height: 280px;
+      background: rgba(201, 162, 75, 0.16);
+      top: 28%;
+      left: 42%;
+      animation: drift 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(28px, -22px, 0) scale(1.08); }
+      100% { transform: translate3d(-22px, 18px, 0) scale(0.96); }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-hover);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+      animation: pulseDot 2.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .text-accent {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--navy) 15%, var(--emerald-hover) 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      list-style: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #4B5563;
+    }
+
+    .hero-bullets li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-bullets li::before {
+      content: "•";
+      color: var(--emerald);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    /* Hero Right Visual Cluster */
+    .hero-showcase {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .garment-cluster {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 420px;
+      z-index: 1;
+    }
+
+    .garment-cutout {
+      position: absolute;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.08) brightness(1.06);
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .garment-cutout:hover {
+      transform: translateY(-7px) scale(1.03);
+    }
+
+    .garment-tee {
+      width: 245px;
+      height: 270px;
+      left: 16%;
+      top: 4%;
+      z-index: 2;
+    }
+
+    .garment-hoodie {
+      width: 235px;
+      height: 265px;
+      right: 2%;
+      top: 12%;
+      z-index: 3;
+    }
+
+    .garment-tank {
+      width: 205px;
+      height: 235px;
+      left: 26%;
+      bottom: 2%;
+      z-index: 4;
+    }
+
+    /* Circular Fabric Texture Zoom Badges with Gentle Float */
+    .fabric-badge {
+      position: absolute;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 104px;
+      animation: floatBadge 5.5s ease-in-out infinite;
+    }
+
+    .fabric-badge:hover .fabric-circle {
+      transform: scale(1.09);
+      border-color: var(--emerald);
+    }
+
+    .fabric-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      background: #FFFFFF;
+      position: relative;
+      transition: transform 0.32s var(--ease-out-expo), border-color 0.25s ease;
+    }
+
+    .fabric-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(2.6);
+      transform-origin: center 45%;
+    }
+
+    .fabric-label {
+      margin-top: 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 4px 12px rgba(19, 43, 105, 0.08);
+      white-space: nowrap;
+    }
+
+    .badge-pv { top: 16px; left: 10px; animation-delay: 0s; }
+    .badge-helanca { bottom: 26px; left: 20px; animation-delay: 1.5s; }
+    .badge-moletom { bottom: 34px; right: 8px; animation-delay: 2.8s; }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* ================= 4-COLUMN CATEGORY STRIP ================= */
+    .category-strip {
+      padding: 12px 0 56px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.32s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.32s ease;
+    }
+
+    .category-card::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      right: -40px;
+      bottom: -50px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+      filter: blur(22px);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 18px 40px rgba(19, 43, 105, 0.12);
+    }
+
+    .category-card:hover::after {
+      opacity: 1;
+    }
+
+    .category-thumb {
+      width: 100%;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .category-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+
+    .category-card:hover .category-thumb img {
+      transform: scale(1.07);
+    }
+
+    .category-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .category-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .category-card:hover .category-link {
+      transform: translateX(3px);
+    }
+
+    /* ================= SECTIONS SHARED ================= */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .section-soft {
+      background: var(--bg-cream-soft);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--emerald-hover);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-top: 8px;
+    }
+
+    /* ================= FILTER PILLS & MODELS GRID ================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border-warm);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out-expo);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(19, 43, 105, 0.2);
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .model-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.34s var(--ease-out-expo), box-shadow 0.34s ease, border-color 0.25s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 18px 40px rgba(19, 43, 105, 0.12);
+    }
+
+    .model-card.hidden {
+      display: none;
+    }
+
+    .model-card.is-entering {
+      animation: cardEnter 0.42s var(--ease-out-expo) both;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .model-photo-wrap {
+      background: var(--bg-cream);
+      height: 220px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .model-photo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .model-card:hover .model-photo-wrap img {
+      transform: scale(1.07);
+    }
+
+    .model-info {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .model-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-hover);
+      margin-bottom: 4px;
+    }
+
+    .model-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .model-spec {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .model-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s ease, transform 0.25s ease;
+    }
+
+    .model-card:hover .model-cta {
+      color: var(--emerald-hover);
+      transform: translateX(3px);
+    }
+
+    /* ================= TECIDOS & PERSONALIZAÇÃO ================= */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .spec-card,
+    .custom-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.34s var(--ease-out-expo), box-shadow 0.34s ease, border-color 0.25s ease;
+    }
+
+    .spec-card::after,
+    .custom-card::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -45px;
+      bottom: -55px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.24), transparent 70%);
+      filter: blur(26px);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spec-card:hover,
+    .custom-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 18px 40px rgba(19, 43, 105, 0.11);
+    }
+
+    .spec-card:hover::after,
+    .custom-card:hover::after {
+      opacity: 1;
+    }
+
+    .spec-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald-hover);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .spec-card h3,
+    .custom-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .spec-card p,
+    .custom-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .custom-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald), var(--navy));
+      color: #FFFFFF;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      transition: transform 0.32s var(--ease-out-expo);
+    }
+
+    .custom-card:hover .custom-num {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    /* ================= SOBRE NÓS ================= */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 22px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-box > *,
+    .contact-box > *,
+    .quote-form,
+    .field {
+      min-width: 0;
+    }
+
+    .about-quote {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(90deg, rgba(244, 239, 231, 0.85), rgba(250, 248, 245, 0.3));
+      border-radius: 0 12px 12px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.03rem;
+      color: var(--navy);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.28s var(--ease-out-expo), border-color 0.22s ease;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= CONTATO / ORÇAMENTO ================= */
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, #1B3B8B 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(19, 43, 105, 0.22);
+    }
+
+    .contact-glow {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      left: -80px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.26), transparent 70%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .contact-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+
+    .contact-desc {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .btn-pdf-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .btn-pdf-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .quote-form {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #D5CFC4;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #FCFBF9;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-warm);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= FLOATING WHATSAPP WITH HALO & EXPANDING PILL ================= */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 70;
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      height: 56px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #10B981;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.38);
+      transition: transform 0.28s var(--ease-out-expo), gap 0.28s var(--ease-out-expo), padding 0.28s var(--ease-out-expo), background 0.22s ease;
+    }
+
+    .wa-float::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.5);
+      z-index: -1;
+      animation: halo 2.6s ease-out infinite;
+    }
+
+    @keyframes halo {
+      0% { transform: scale(1); opacity: 0.65; }
+      75% { transform: scale(1.42); opacity: 0; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .wa-float__label {
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0;
+      transition: max-width 0.34s var(--ease-out-expo), opacity 0.24s ease;
+    }
+
+    .wa-float:hover,
+    .wa-float:focus-visible {
+      background: var(--emerald-hover);
+      transform: translateY(-3px);
+      gap: 10px;
+      padding: 0 20px;
+    }
+
+    .wa-float:hover .wa-float__label,
+    .wa-float:focus-visible .wa-float__label {
+      max-width: 140px;
+      opacity: 1;
+    }
+
+    /* ================= SCROLL REVEAL CASCADE ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal[data-delay="1"] { transition-delay: 0.08s; }
+    .reveal[data-delay="2"] { transition-delay: 0.16s; }
+    .reveal[data-delay="3"] { transition-delay: 0.24s; }
+    .reveal[data-delay="4"] { transition-delay: 0.32s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob, .pulse-dot, .fabric-badge, .wa-float::before {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-showcase {
+        min-height: 390px;
+      }
+
+      .category-grid,
+      .models-grid,
+      .specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-box,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-wrap {
+        top: 10px;
+        padding: 0 12px;
+      }
+
+      .topbar {
+        padding: 8px 12px 8px 14px;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        top: auto;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--border-warm);
+        border-radius: 22px;
+        box-shadow: 0 24px 50px rgba(19, 43, 105, 0.24);
+        flex-direction: column;
+        padding: 20px 22px;
+        gap: 12px;
+        align-items: flex-start;
+        z-index: 80;
+        animation: sheetUp 0.28s var(--ease-out-expo);
+      }
+
+      @keyframes sheetUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-wa-top {
+        display: none;
+      }
+
+      .hero {
+        padding: 28px 0 20px;
+      }
+
+      .garment-cluster {
+        height: 330px;
+        max-width: 330px;
+      }
+
+      .garment-tee {
+        width: 175px;
+        height: 195px;
+        left: 10%;
+      }
+
+      .garment-hoodie {
+        width: 170px;
+        height: 190px;
+        right: 0%;
+      }
+
+      .garment-tank {
+        width: 150px;
+        height: 170px;
+        left: 24%;
+      }
+
+      .fabric-circle {
+        width: 64px;
+        height: 64px;
+      }
+
+      .fabric-badge {
+        width: 86px;
+      }
+
+      .category-grid,
+      .models-grid,
+      .specs-grid,
+      .custom-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 26px 20px;
+      }
+
+      .wa-float {
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Pill Header -->
+  <div class="topbar-wrap">
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a href="#topo" class="brand">
+          <img src="logo-inove.jpg" alt="INOVE Confecção e Estamparia" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">INOVE</span>
+            <span class="brand-sub">Confecção e Estamparia</span>
+          </div>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#modelos" data-section="modelos">Modelos</a></li>
+          <li><a href="#tecidos" data-section="tecidos">Tecidos</a></li>
+          <li><a href="#personalizacao" data-section="personalizacao">Personalização</a></li>
+          <li><a href="#sobre" data-section="sobre">Sobre Nós</a></li>
+          <li><a href="#contato" data-section="contato">Contato</a></li>
+        </ul>
+
+        <a href="#contato" class="btn btn--primary btn--sm btn-wa-top">
+          <span class="btn__roll"><span>Orçamento WhatsApp</span><span>Orçamento WhatsApp</span></span>
+          <span class="btn__icon btn__icon--wa">💬</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Hero Section -->
+  <main id="topo">
+    <section class="hero">
+      <div class="hero-blobs" aria-hidden="true">
+        <div class="blob blob--emerald"></div>
+        <div class="blob blob--navy"></div>
+        <div class="blob blob--gold"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="reveal is-visible">
+          <span class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            UNIFORMES ESCOLARES DE ALTA QUALIDADE
+          </span>
+          <h1 class="hero-title">
+            Vista sua escola com <span class="text-accent">conforto, padrão e durabilidade</span> o ano inteiro
+          </h1>
+          <p class="hero-desc">
+            Uniformes escolares produzidos com tecidos de alta resistência, costura reforçada e modelagem confortável para acompanhar o dia a dia dos alunos da Educação Infantil ao Ensino Médio.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn--primary">
+              <span class="btn__roll"><span>Solicitar Orçamento</span><span>Solicitar Orçamento</span></span>
+              <span class="btn__icon btn__icon--arrow">→</span>
+            </a>
+            <a href="#modelos" class="btn btn--outline">
+              <span class="btn__roll"><span>Conhecer Catálogo</span><span>Conhecer Catálogo</span></span>
+              <span class="btn__icon btn__icon--arrow">→</span>
+            </a>
+          </div>
+
+          <ul class="hero-bullets">
+            <li>Tecidos Anti-Pilling</li>
+            <li>Modelagem Conforto</li>
+            <li>Entrega para todo o Brasil</li>
+          </ul>
+        </div>
+
+        <div class="hero-showcase reveal is-visible" data-delay="1" aria-label="Vitrine de uniformes sem logo com destaque para tecidos">
+          <div class="garment-cluster">
+            <img src="catalog-assets/camiseta_branca.jpg" alt="Camiseta Escolar Branca" class="garment-cutout garment-tee" />
+            <img src="catalog-assets/moletom_capuz.jpg" alt="Moletom Escolar com Capuz" class="garment-cutout garment-hoodie" />
+            <img src="catalog-assets/regata_masc.jpg" alt="Camiseta Regata Escolar" class="garment-cutout garment-tank" />
+
+            <div class="fabric-badge badge-pv">
+              <div class="fabric-circle">
+                <img src="catalog-assets/camiseta_branca.jpg" alt="Textura Malha PV Anti-Pilling" />
+              </div>
+              <span class="fabric-label">Malha PV Anti-Pilling</span>
+            </div>
+
+            <div class="fabric-badge badge-helanca">
+              <div class="fabric-circle">
+                <img src="catalog-assets/blusa_helanca.jpg" alt="Textura Helanca Colegial" />
+              </div>
+              <span class="fabric-label">Helanca Colegial</span>
+            </div>
+
+            <div class="fabric-badge badge-moletom">
+              <div class="fabric-circle">
+                <img src="catalog-assets/moletom_capuz.jpg" alt="Textura Moletom 3 Cabos" />
+              </div>
+              <span class="fabric-label">Moletom 3 Cabos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Bottom Showcase Strip -->
+    <section class="category-strip">
+      <div class="container">
+        <div class="category-grid">
+          <a href="#modelos" class="category-card reveal" data-delay="1" data-filter-target="camisetas">
+            <div class="category-thumb">
+              <img src="catalog-assets/camiseta_branca.jpg" alt="Camisetas e Baby Look" />
+            </div>
+            <h2 class="category-title">Camisetas &amp; Baby Look</h2>
+            <span class="category-link">Ver modelos →</span>
+          </a>
+
+          <a href="#modelos" class="category-card reveal" data-delay="2" data-filter-target="moletons">
+            <div class="category-thumb">
+              <img src="catalog-assets/moletom_capuz.jpg" alt="Moletons Escolares" />
+            </div>
+            <h2 class="category-title">Moletons</h2>
+            <span class="category-link">Ver modelos →</span>
+          </a>
+
+          <a href="#modelos" class="category-card reveal" data-delay="3" data-filter-target="calcas">
+            <div class="category-thumb">
+              <img src="catalog-assets/calca_helanca.jpg" alt="Calças e Bermudas Escolares" />
+            </div>
+            <h2 class="category-title">Calças &amp; Bermudas</h2>
+            <span class="category-link">Ver modelos →</span>
+          </a>
+
+          <a href="#personalizacao" class="category-card reveal" data-delay="4">
+            <div class="category-thumb">
+              <img src="catalog-assets/blusa_helanca.jpg" alt="Personalização Escolar" />
+            </div>
+            <h2 class="category-title">Personalização</h2>
+            <span class="category-link">Ver detalhes →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modelos -->
+    <section id="modelos" class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">CATÁLOGO DE MODELOS</div>
+            <h2 class="section-title">Linha completa para sua instituição</h2>
+            <p class="section-subtitle">
+              Peças desenvolvidas na grade completa (do 2 ao G3) com acabamento industrial e personalização com o brasão da escola.
+            </p>
+          </div>
+          <a href="Apresentacao_Uniformes_INOVE.pdf" download class="btn btn--outline btn--sm">
+            <span class="btn__roll"><span>Baixar Apresentação PDF</span><span>Baixar Apresentação PDF</span></span>
+            <span class="btn__icon btn__icon--arrow">↓</span>
+          </a>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar modelos de uniforme">
+          <button type="button" class="filter-pill active" data-filter="todos">Todos os Modelos</button>
+          <button type="button" class="filter-pill" data-filter="camisetas">Camisetas &amp; Baby Look</button>
+          <button type="button" class="filter-pill" data-filter="moletons">Moletons &amp; Agasalhos</button>
+          <button type="button" class="filter-pill" data-filter="calcas">Calças &amp; Bermudas</button>
+        </div>
+
+        <div class="models-grid" id="models-grid">
+          <article class="model-card reveal" data-delay="1" data-category="camisetas">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/camiseta_branca.jpg" alt="Camiseta Gola Careca" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Camisetas</span>
+              <h3 class="model-name">Camiseta Gola Careca</h3>
+              <p class="model-spec">Malha PV Anti-Pilling ou Algodão Penteado. Não faz bolinhas e mantém a cor viva.</p>
+              <a href="#contato" class="model-cta" data-quote="Camiseta Gola Careca">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="2" data-category="camisetas">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/regata_masc.jpg" alt="Camiseta Regata Escolar" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Camisetas</span>
+              <h3 class="model-name">Camiseta Regata</h3>
+              <p class="model-spec">Ideal para dias quentes e aulas de educação física, com viés reforçado.</p>
+              <a href="#contato" class="model-cta" data-quote="Camiseta Regata">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="3" data-category="camisetas">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/babylook_branca.jpg" alt="Baby Look Feminina" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Baby Look</span>
+              <h3 class="model-name">Baby Look Feminina</h3>
+              <p class="model-spec">Modelagem acinturada confortável e toque macio para o uso diário.</p>
+              <a href="#contato" class="model-cta" data-quote="Baby Look Feminina">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="4" data-category="camisetas">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/camiseta_manga_longa.jpg" alt="Camiseta Manga Longa" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Meia-Estação</span>
+              <h3 class="model-name">Camiseta Manga Longa</h3>
+              <p class="model-spec">Proteção térmica leve com punhos ajustados e excelente caimento.</p>
+              <a href="#contato" class="model-cta" data-quote="Camiseta Manga Longa">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="1" data-category="moletons">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/moletom_capuz.jpg" alt="Moletom com Capuz" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Inverno</span>
+              <h3 class="model-name">Moletom com Capuz</h3>
+              <p class="model-spec">Moletom 3 cabos peluciado por dentro, bolso canguru e ribana firme.</p>
+              <a href="#contato" class="model-cta" data-quote="Moletom com Capuz">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="2" data-category="moletons">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/blusa_helanca.jpg" alt="Blusa Helanca Colegial" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Agasalhos</span>
+              <h3 class="model-name">Blusa Helanca Colegial</h3>
+              <p class="model-spec">Helanca escolar encorpada com zíper frontal e alta durabilidade nas lavagens.</p>
+              <a href="#contato" class="model-cta" data-quote="Blusa Helanca Colegial">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="3" data-category="calcas">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/calca_helanca.jpg" alt="Calça Helanca Escolar" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Calças</span>
+              <h3 class="model-name">Calça Helanca</h3>
+              <p class="model-spec">Costura dupla entrepernas, cós com elástico confortável e liberdade de movimento.</p>
+              <a href="#contato" class="model-cta" data-quote="Calça Helanca">Solicitar cotação →</a>
+            </div>
+          </article>
+
+          <article class="model-card reveal" data-delay="4" data-category="calcas">
+            <div class="model-photo-wrap">
+              <img src="catalog-assets/bermuda_helanca.jpg" alt="Bermuda Helanca Escolar" />
+            </div>
+            <div class="model-info">
+              <span class="model-tag">Bermudas</span>
+              <h3 class="model-name">Bermuda Helanca</h3>
+              <p class="model-spec">Secagem rápida, não amassa e resiste ao ritmo intenso do recreio e esportes.</p>
+              <a href="#contato" class="model-cta" data-quote="Bermuda Helanca">Solicitar cotação →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tecidos -->
+    <section id="tecidos" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">MATÉRIA-PRIMA SELECIONADA</div>
+            <h2 class="section-title">Tecidos pensados para durar o ano letivo inteiro</h2>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-card reveal" data-delay="1">
+            <span class="spec-badge">Camisetas &amp; Baby Look</span>
+            <h3>Malha PV Anti-Pilling</h3>
+            <p>Composição 67% Poliéster e 33% Viscose. Não forma bolinhas, não encolhe e dispensa passar.</p>
+          </div>
+          <div class="spec-card reveal" data-delay="2">
+            <span class="spec-badge">Calças &amp; Agasalhos</span>
+            <h3>Helanca Colegial</h3>
+            <p>Trama fechada de alta gramatura com toque macio, resistência a atritos e secagem ultrarrápida.</p>
+          </div>
+          <div class="spec-card reveal" data-delay="3">
+            <span class="spec-badge">Inverno</span>
+            <h3>Moletom 3 Cabos</h3>
+            <p>Interior flanelado confortável, ideal para baixas temperaturas, sem deformar após as lavagens.</p>
+          </div>
+          <div class="spec-card reveal" data-delay="4">
+            <span class="spec-badge">Toque Natural</span>
+            <h3>Algodão Penteado 30.1</h3>
+            <p>Fio penteado 100% algodão com alta respirabilidade e caimento macio para o público infantil.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalização -->
+    <section id="personalizacao" class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">ESTAMPARIA E BORDADO PRÓPRIOS</div>
+            <h2 class="section-title">A identidade visual da sua escola em cada detalhe</h2>
+          </div>
+        </div>
+
+        <div class="custom-grid">
+          <div class="custom-card reveal" data-delay="1">
+            <div class="custom-num">01</div>
+            <h3>Silk-Screen de Alta Definição</h3>
+            <p>Tintas plastisol e toque zero com cura térmica industrial para estampas nítidas que não racham.</p>
+          </div>
+          <div class="custom-card reveal" data-delay="2">
+            <div class="custom-num">02</div>
+            <h3>Bordado Computadorizado</h3>
+            <p>Brasões escolares bordados com alta densidade de pontos em golas polo, moletons e jaquetas.</p>
+          </div>
+          <div class="custom-card reveal" data-delay="3">
+            <div class="custom-num">03</div>
+            <h3>Recortes e Cores Exclusivas</h3>
+            <p>Desenvolvemos faixas laterais, punhos, golas personalizadas e combinações fiéis à paleta da escola.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="about-box reveal">
+          <div>
+            <div class="section-eyebrow">SOBRE A INOVE</div>
+            <h2 class="section-title">Fabricação própria do corte à entrega final</h2>
+            <p class="section-subtitle">
+              Na INOVE Confecção e Estamparia acompanhamos todas as etapas da produção — corte, costura, estamparia e revisão de qualidade — garantindo padronização de cores e cumprimento rigoroso dos prazos para a sua escola.
+            </p>
+            <blockquote class="about-quote">
+              “Padronização, conforto e durabilidade que pais percebem na primeira lavagem e escolas confiam o ano inteiro.”
+            </blockquote>
+          </div>
+          <div class="about-stats">
+            <div class="stat-item reveal" data-delay="1">
+              <div class="stat-value">2 ao G3</div>
+              <div class="stat-label">Grade completa infantil, juvenil e adulto</div>
+            </div>
+            <div class="stat-item reveal" data-delay="2">
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Estamparia e controle de qualidade próprios</div>
+            </div>
+            <div class="stat-item reveal" data-delay="3">
+              <div class="stat-value">Sob Medida</div>
+              <div class="stat-label">Peças piloto e cores exclusivas do colégio</div>
+            </div>
+            <div class="stat-item reveal" data-delay="4">
+              <div class="stat-value">Brasil</div>
+              <div class="stat-label">Entrega programada para todo o país</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato / Orçamento -->
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div style="position: relative; z-index: 1;">
+            <span class="hero-eyebrow" style="color: #6EE7B7; background: rgba(16, 185, 129, 0.16); border-color: rgba(110, 231, 183, 0.3);">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              ATENDIMENTO DIRETO PARA ESCOLAS
+            </span>
+            <h2 class="contact-title">Solicite um orçamento ou peça piloto para sua escola</h2>
+            <p class="contact-desc">
+              Preencha os dados ao lado e fale diretamente com nossa equipe comercial pelo WhatsApp. Enviamos tabela de valores, amostras de tecidos e apresentação completa.
+            </p>
+            <a href="Apresentacao_Uniformes_INOVE.pdf" download class="btn-pdf-light">
+              📄 Baixar Apresentação em PDF
+            </a>
+          </div>
+
+          <form class="quote-form" id="quote-form">
+            <div class="field">
+              <label for="school-name">Nome da Escola / Instituição</label>
+              <input id="school-name" type="text" placeholder="Ex.: Colégio Santa Maria" required />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name">Seu Nome e Cargo</label>
+                <input id="contact-name" type="text" placeholder="Ex.: Maria (Diretora)" required />
+              </div>
+              <div class="field">
+                <label for="city-name">Cidade / Estado</label>
+                <input id="city-name" type="text" placeholder="Ex.: São Paulo - SP" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="students-qty">Qtd. estimada de alunos</label>
+                <input id="students-qty" type="text" placeholder="Ex.: 350 alunos" />
+              </div>
+              <div class="field">
+                <label for="interest-model">Modelos de interesse</label>
+                <input id="interest-model" type="text" placeholder="Ex.: Camisetas e Moletons" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 4px;">
+              <span class="btn__roll"><span>Enviar Solicitação no WhatsApp</span><span>Enviar Solicitação no WhatsApp</span></span>
+              <span class="btn__icon btn__icon--wa">💬</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year-span"></span> INOVE Confecção e Estamparia — Uniformes Escolares de Alta Qualidade.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button with Halo & Expanding Pill -->
+  <a href="#contato" class="wa-float" id="wa-float" aria-label="Falar com a INOVE no WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.81 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.32-5.09-4.52-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38.2 0 .4.01.57.01.18.01.43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.14-.31.3-.13.6.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.51.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.56.34.07.12.07.7-.17 1.38z" />
+    </svg>
+    <span class="wa-float__label">Fale conosco</span>
+  </a>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    (function () {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+
+      // Sticky pill header scroll compaction
+      var topbar = document.getElementById('topbar');
+      if (topbar) {
+        var onScroll = function () {
+          topbar.classList.toggle('is-scrolled', window.scrollY > 24);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      // Mobile nav bottom-sheet toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var navLinks = document.getElementById('nav-links');
+      if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', function () {
+          navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('open');
+          });
+        });
+      }
+
+      // Scroll Reveal Cascade + Nav Scrollspy
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          revealObserver.observe(el);
+        });
+
+        var navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+        var spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('id');
+              navAnchors.forEach(function (a) {
+                a.classList.toggle('is-active', a.dataset.section === id);
+              });
+            }
+          });
+        }, { threshold: 0.35 });
+
+        ['modelos', 'tecidos', 'personalizacao', 'sobre', 'contato'].forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (sec) spyObserver.observe(sec);
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Filter models with smooth entrance animation
+      var filterPills = document.querySelectorAll('.filter-pill');
+      var modelCards = document.querySelectorAll('.model-card');
+
+      function applyFilter(category) {
+        filterPills.forEach(function (pill) {
+          pill.classList.toggle('active', pill.dataset.filter === category);
+        });
+        modelCards.forEach(function (card) {
+          var show = category === 'todos' || card.dataset.category === category;
+          card.classList.remove('is-entering');
+          card.classList.toggle('hidden', !show);
+          if (show) {
+            void card.offsetWidth;
+            card.classList.add('is-entering');
+            card.classList.add('is-visible');
+          }
+        });
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyFilter(pill.dataset.filter);
+        });
+      });
+
+      document.querySelectorAll('[data-filter-target]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          applyFilter(card.dataset.filterTarget);
+        });
+      });
+
+      // Pre-fill interest model when clicking "Solicitar cotação"
+      var interestInput = document.getElementById('interest-model');
+      document.querySelectorAll('[data-quote]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (interestInput) {
+            interestInput.value = btn.dataset.quote;
+          }
+        });
+      });
+
+      // WhatsApp form submit
+      var form = document.getElementById('quote-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var waNumber = (window.UNIFORME_SUPABASE && window.UNIFORME_SUPABASE.COMPANY_WHATSAPP) || '5511970281754';
+          var school = document.getElementById('school-name').value.trim();
+          var person = document.getElementById('contact-name').value.trim();
+          var city = document.getElementById('city-name').value.trim();
+          var qty = document.getElementById('students-qty').value.trim() || 'Não informado';
+          var model = document.getElementById('interest-model').value.trim() || 'Catálogo completo';
+
+          var msg = 'Olá! Gostaria de solicitar um orçamento de uniformes escolares para nossa instituição:\n\n'
+            + '• Escola: ' + school + '\n'
+            + '• Contato: ' + person + '\n'
+            + '• Cidade: ' + city + '\n'
+            + '• Qtd. estimada de alunos: ' + qty + '\n'
+            + '• Modelos de interesse: ' + model;
+
+          var url = 'https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg);
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
