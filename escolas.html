@@ -1,0 +1,830 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INOVE Confecção e Estamparia — Uniformes Escolares B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-obsidian': '#060A14',
+        'emerald-signal': '#10B981',
+        'champagne-gold': '#E2B857',
+        'primary': '#10B981',
+        'on-primary': '#002113',
+        'primary-container': '#005236',
+        'on-primary-container': '#BEFFDB',
+        'secondary': '#E2B857',
+        'on-secondary': '#251A00',
+        'secondary-container': '#5B4300',
+        'on-secondary-container': '#FFEFD3',
+        'background': '#060A14',
+        'on-background': '#EDF0FF',
+        'surface': '#060A14',
+        'surface-container-low': '#0F131E',
+        'surface-container': '#171B26',
+        'surface-container-high': '#1B1F2A',
+        'surface-container-highest': '#252A35',
+        'on-surface': '#DFE2F1',
+        'on-surface-variant': '#A7ABB9',
+        'outline': '#424753',
+        'outline-variant': '#2C303C',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'kinetic-reveal': '350ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'kinetic-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .font-tech-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-tech-mono { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; }
+    .text-emerald-grad {
+      font-style: italic;
+      font-weight: 600;
+      background: linear-gradient(110deg, #F6DC93 0%, #E2B857 42%, #10B981 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .swatch-box {
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .loupe-lens {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 2px solid rgba(226, 184, 87, 0.88);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 0 12px rgba(255, 255, 255, 0.22);
+      background-repeat: no-repeat;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .swatch-box:hover .loupe-lens {
+      width: 78px;
+      height: 78px;
+    }
+    .phase-outline-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(16, 185, 129, 0.42);
+      line-height: 1;
+      user-select: none;
+    }
+    .scroll-fade {
+      opacity: 0;
+      transform: translateX(-44px);
+      transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1), transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-fade.scroll-from-right {
+      transform: translateX(44px);
+    }
+    .scroll-fade.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .fabric-card-slow {
+      transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+      transform: translateX(-72px);
+    }
+    .fabric-card-slow.scroll-from-right {
+      transform: translateX(72px);
+    }
+    .fabric-card-slow.is-visible {
+      transform: translateX(0);
+    }
+    .weave-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.9s ease 1.35s;
+    }
+    .fabric-card-slow.is-visible .weave-overlay {
+      opacity: 0;
+    }
+    .weave-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fabric-card-slow.is-visible .weave-line {
+      stroke-dashoffset: 0;
+    }
+    .swatch-photo {
+      opacity: 0.25;
+      transform: scale(1.08);
+      transition: opacity 1.2s ease 0.65s, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+    }
+    .fabric-card-slow.is-visible .swatch-photo {
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* Continuous solid thread-sweep text reveal (zero hollow outline) */
+    .thread-line {
+      position: relative;
+      display: inline-block;
+      padding-right: 0.14em;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .thread-line.is-stitched,
+    .is-stitched .thread-line {
+      clip-path: inset(0 0% 0 0);
+    }
+    .thread-line::after {
+      content: "";
+      position: absolute;
+      top: 12%;
+      bottom: 12%;
+      right: 0;
+      width: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, transparent, #F6DC93 40%, #10B981 70%, transparent);
+      box-shadow: 0 0 14px rgba(226, 184, 87, 0.85);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .thread-line.is-writing::after {
+      opacity: 1;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .kinetic-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 950ms cubic-bezier(0.16, 1, 0.3, 1), transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kinetic-card.is-revealed .kinetic-word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatGarment3D {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    .garment-float-3d {
+      animation: floatGarment3D 5s ease-in-out infinite;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+    .floor-ring-3d {
+      width: 150px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.22) 0%, transparent 72%);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.24);
+      transform: perspective(400px) rotateX(68deg);
+    }
+    @media (min-width: 640px) {
+      .floor-ring-3d { width: 210px; height: 54px; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Fixed Fullscreen Video + Studio Backdrop -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-deep-obsidian" aria-hidden="true">
+    <video id="bg-production-video" src="video-producao.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full object-cover opacity-70"></video>
+    <div class="absolute inset-0 bg-gradient-to-b from-deep-obsidian/70 via-deep-obsidian/50 to-deep-obsidian/90"></div>
+  </div>
+
+  <!-- Floating Pill Header -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-4xl">
+    <nav aria-label="Navegação principal" class="flex items-center justify-between gap-2 px-3 py-2 sm:px-5 sm:py-2.5 rounded-full bg-surface-container/50 backdrop-blur-xl border border-emerald-signal/30 shadow-lg">
+      <a href="#topo" class="flex items-center gap-2 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-signal rounded-full px-1">
+        <img src="logo-inove.jpg" alt="INOVE" class="w-7 h-7 rounded-full object-cover border border-emerald-signal/50 shrink-0">
+        <span class="font-headline text-title-md text-on-background tracking-tight">INOVE</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#producao" class="font-label text-label-lg text-on-surface-variant hover:text-on-background transition-colors duration-state-change">Produção</a>
+        <a href="#provador" class="font-label text-label-lg text-on-surface-variant hover:text-on-background transition-colors duration-state-change">Provador</a>
+        <a href="#tecidos" class="font-label text-label-lg text-on-surface-variant hover:text-on-background transition-colors duration-state-change">Tecidos</a>
+        <a href="#orcamento" class="font-label text-label-lg text-on-surface-variant hover:text-on-background transition-colors duration-state-change">Orçamento</a>
+      </div>
+
+      <a href="#orcamento" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/[0.12] hover:bg-white/[0.20] backdrop-blur-md text-white border border-white/25 hover:border-champagne-gold/50 px-4 py-2 sm:px-5 sm:py-2 font-label text-xs sm:text-label-lg transition-all duration-state-change shrink-0">
+        <span>Solicitar Orçamento</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="topo" class="relative z-10 min-h-screen">
+
+    <!-- Hero Section -->
+    <section class="max-w-5xl mx-auto px-page-margin pt-24 pb-8 sm:pt-36 sm:pb-16 flex flex-col items-start gap-4 sm:gap-6">
+      <span class="font-tech-mono text-[10px] sm:text-xs tracking-[0.22em] uppercase text-champagne-gold">
+        FABRICAÇÃO PRÓPRIA · B2B
+      </span>
+
+      <h1 class="font-tech-display text-[32px] leading-[38px] sm:text-[56px] sm:leading-[62px] tracking-tight text-on-background max-w-3xl">
+        <span class="thread-line font-semibold block text-white/95">Uniformes escolares com</span>
+        <span class="thread-line text-emerald-grad" style="transition-delay: 0.7s;">engenharia de precisão.</span>
+      </h1>
+
+      <p class="font-body font-light text-sm sm:text-lg text-on-surface/90 max-w-2xl text-pretty">
+        Do corte automatizado à estampa digital de alta definição. Padrão visual impecável, conforto para os alunos e pontualidade na entrega para sua instituição.
+      </p>
+
+      <div class="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+        <a href="#provador" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white/[0.12] hover:bg-white/[0.20] backdrop-blur-md text-white border border-white/25 hover:border-champagne-gold/50 px-3 py-2.5 sm:px-6 sm:py-3 font-label text-xs sm:text-label-lg transition-all duration-state-change text-center">
+          <span class="material-symbols-outlined text-base sm:text-lg text-champagne-gold/90" aria-hidden="true">checkroom</span>
+          <span>Testar Brasão</span>
+        </a>
+
+        <a href="#producao" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-transparent hover:bg-white/[0.06] text-white/75 hover:text-champagne-gold border border-white/15 px-3 py-2.5 sm:px-6 sm:py-3 font-label text-xs sm:text-label-lg transition-all duration-state-change text-center">
+          <span class="material-symbols-outlined text-base sm:text-lg" aria-hidden="true">play_circle</span>
+          <span>Ver Produção</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Scroll-Linked Kinetic Production Journey (4 Phases - Light Translucent Glass) -->
+    <section id="producao" class="max-w-5xl mx-auto px-page-margin py-6 sm:py-16">
+      <div class="grid grid-cols-2 gap-3 sm:gap-5">
+        <article data-phase="01" class="kinetic-card scroll-fade relative overflow-hidden rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-emerald-signal/40 p-3.5 sm:p-6 flex flex-col justify-between gap-2 sm:gap-3 transition-colors duration-300">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-tech-mono text-[10px] sm:text-xs tracking-[0.14em] text-emerald-signal uppercase leading-snug">01 · Corte Automático</span>
+            <span class="phase-outline-num text-2xl sm:text-4xl shrink-0">01</span>
+          </div>
+          <p class="kinetic-text font-tech-display font-light text-xs sm:text-base text-on-background/90 text-pretty">
+            Corte industrial milimétrico de frente e costas, garantindo caimento idêntico em toda a grade do 2 ao G3.
+          </p>
+        </article>
+
+        <article data-phase="02" class="kinetic-card scroll-fade scroll-from-right relative overflow-hidden rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-emerald-signal/40 p-3.5 sm:p-6 flex flex-col justify-between gap-2 sm:gap-3 transition-colors duration-300" style="transition-delay: 140ms;">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-tech-mono text-[10px] sm:text-xs tracking-[0.14em] text-emerald-signal uppercase leading-snug">02 · Costura Industrial</span>
+            <span class="phase-outline-num text-2xl sm:text-4xl shrink-0">02</span>
+          </div>
+          <p class="kinetic-text font-tech-display font-light text-xs sm:text-base text-on-background/90 text-pretty">
+            Costura dupla em máquinas industriais e golas em ribana estruturada para resistir ao ritmo diário escolar.
+          </p>
+        </article>
+
+        <article data-phase="03" class="kinetic-card scroll-fade relative overflow-hidden rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-emerald-signal/40 p-3.5 sm:p-6 flex flex-col justify-between gap-2 sm:gap-3 transition-colors duration-300" style="transition-delay: 160ms;">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-tech-mono text-[10px] sm:text-xs tracking-[0.14em] text-emerald-signal uppercase leading-snug">03 · Estampa Digital</span>
+            <span class="phase-outline-num text-2xl sm:text-4xl shrink-0">03</span>
+          </div>
+          <p class="kinetic-text font-tech-display font-light text-xs sm:text-base text-on-background/90 text-pretty">
+            Impressão digital de alta definição e bordado computadorizado que mantêm as cores da escola intactas.
+          </p>
+        </article>
+
+        <article data-phase="04" class="kinetic-card scroll-fade scroll-from-right relative overflow-hidden rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-emerald-signal/40 p-3.5 sm:p-6 flex flex-col justify-between gap-2 sm:gap-3 transition-colors duration-300" style="transition-delay: 260ms;">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-tech-mono text-[10px] sm:text-xs tracking-[0.14em] text-emerald-signal uppercase leading-snug">04 · Entrega Própria</span>
+            <span class="phase-outline-num text-2xl sm:text-4xl shrink-0">04</span>
+          </div>
+          <p class="kinetic-text font-tech-display font-light text-xs sm:text-base text-on-background/90 text-pretty">
+            Revisão rigorosa peça a peça antes da expedição, com logística programada direto para sua escola no Brasil.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Provador 3D Flutuante (sem container maior e sem caixa branca) -->
+    <section id="provador" class="max-w-5xl mx-auto px-page-margin py-8 sm:py-section-lg">
+      <div class="scroll-fade grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
+        <!-- Left: Floating 3D Garment directly over dark canvas -->
+        <div class="scroll-fade lg:col-span-6 relative flex flex-col items-center justify-center py-2 sm:py-4 min-h-[245px] sm:min-h-[430px]" id="garment-3d-stage" style="perspective: 950px;">
+          <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.20) 0%, rgba(6, 10, 20, 0) 68%);" aria-hidden="true"></div>
+
+          <div id="garment-tilt-wrap" class="garment-float-3d relative flex items-center justify-center w-48 h-60 sm:w-80 sm:h-96">
+            <img id="garment-preview-img" src="catalog-assets/studio_camiseta_3d.png" alt="Pré-visualização 3D do uniforme escolar INOVE" class="max-h-full max-w-full object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)] select-none">
+
+            <!-- Realistic Embroidered Crest Overlay -->
+            <div id="crest-overlay" class="absolute top-[33%] left-[60%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center pointer-events-none transition-all duration-state-change" style="transform: translate(-50%, -50%) translateZ(18px); opacity: 0.96;">
+              <img id="crest-patch-img" src="catalog-assets/crest_horizonte.png" alt="Brasão Bordado da Escola" class="w-10 h-10 sm:w-14 sm:h-14 object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.45)]">
+            </div>
+          </div>
+
+          <div class="floor-ring-3d -mt-3 sm:-mt-4 pointer-events-none" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right: Clean Floating Controls directly on dark background -->
+        <div class="scroll-fade scroll-from-right lg:col-span-6 flex flex-col gap-3.5 sm:gap-5" style="transition-delay: 140ms;">
+          <div>
+            <span class="font-tech-mono text-[10px] sm:text-xs text-emerald-signal uppercase tracking-[0.18em] block mb-1">PROVADOR // B2B 3D</span>
+            <h2 class="font-tech-display text-2xl sm:text-4xl text-on-background leading-tight">
+              <span class="font-semibold text-white/95 block">Visualize o brasão da</span>
+              <span class="thread-line text-emerald-grad">sua escola na peça</span>
+            </h2>
+          </div>
+
+          <!-- Garment Tabs -->
+          <div role="tablist" aria-label="Modelos de uniforme" class="grid grid-cols-4 sm:inline-flex gap-1 p-1 sm:p-1.5 rounded-full bg-surface-container/60 backdrop-blur-md border border-outline-variant w-full sm:w-auto sm:self-start">
+            <button type="button" role="tab" data-garment="camiseta" aria-selected="true" class="garment-tab px-2 py-1.5 sm:px-4 rounded-full bg-primary text-on-primary font-label text-xs sm:text-label-lg transition-colors duration-state-change text-center">
+              <span>Camiseta</span>
+            </button>
+            <button type="button" role="tab" data-garment="jaqueta" aria-selected="false" class="garment-tab px-2 py-1.5 sm:px-4 rounded-full text-on-surface-variant hover:text-on-background font-label text-xs sm:text-label-lg transition-colors duration-state-change text-center">
+              <span>Jaqueta</span>
+            </button>
+            <button type="button" role="tab" data-garment="moletom" aria-selected="false" class="garment-tab px-2 py-1.5 sm:px-4 rounded-full text-on-surface-variant hover:text-on-background font-label text-xs sm:text-label-lg transition-colors duration-state-change text-center">
+              <span>Moletom</span>
+            </button>
+            <button type="button" role="tab" data-garment="regata" aria-selected="false" class="garment-tab px-2 py-1.5 sm:px-4 rounded-full text-on-surface-variant hover:text-on-background font-label text-xs sm:text-label-lg transition-colors duration-state-change text-center">
+              <span>Regata</span>
+            </button>
+          </div>
+
+          <!-- 2x2 Crest Cards -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+            <button type="button" data-crest="horizonte" class="crest-btn rounded-xl bg-surface-container/55 backdrop-blur-md border border-emerald-signal p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 text-left transition-all duration-state-change">
+              <span class="material-symbols-outlined text-champagne-gold text-lg sm:text-xl shrink-0" aria-hidden="true">shield</span>
+              <div class="min-w-0">
+                <span class="font-headline text-xs sm:text-label-lg text-on-background block truncate">Horizonte</span>
+                <span class="font-body text-[11px] sm:text-label-sm text-on-surface-variant block truncate">Brasão Clássico</span>
+              </div>
+            </button>
+
+            <button type="button" data-crest="aurora" class="crest-btn rounded-xl bg-surface-container/35 backdrop-blur-md border border-outline-variant p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 text-left hover:border-emerald-signal/60 transition-all duration-state-change">
+              <span class="material-symbols-outlined text-emerald-signal text-lg sm:text-xl shrink-0" aria-hidden="true">stars</span>
+              <div class="min-w-0">
+                <span class="font-headline text-xs sm:text-label-lg text-on-background block truncate">Aurora</span>
+                <span class="font-body text-[11px] sm:text-label-sm text-on-surface-variant block truncate">Selo Circular</span>
+              </div>
+            </button>
+
+            <button type="button" data-crest="none" class="crest-btn rounded-xl bg-surface-container/35 backdrop-blur-md border border-outline-variant p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 text-left hover:border-emerald-signal/60 transition-all duration-state-change">
+              <span class="material-symbols-outlined text-champagne-gold text-lg sm:text-xl shrink-0" aria-hidden="true">visibility_off</span>
+              <div class="min-w-0">
+                <span class="font-headline text-xs sm:text-label-lg text-on-background block truncate">Sem Brasão</span>
+                <span class="font-body text-[11px] sm:text-label-sm text-on-surface-variant block truncate">Peça Lisa</span>
+              </div>
+            </button>
+
+            <label for="logo-upload-input" class="rounded-xl bg-primary/10 backdrop-blur-md border border-emerald-signal/45 p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 cursor-pointer hover:bg-primary/20 transition-all duration-state-change">
+              <span class="material-symbols-outlined text-emerald-signal text-lg sm:text-xl shrink-0" aria-hidden="true">upload</span>
+              <div class="min-w-0">
+                <span class="font-headline text-xs sm:text-label-lg text-on-background block truncate">Sua Logo</span>
+                <span class="font-body text-[11px] sm:text-label-sm text-emerald-signal block truncate">Subir PNG / JPG</span>
+              </div>
+              <input id="logo-upload-input" type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span id="garment-active-label" class="font-body text-[11px] sm:text-label-sm text-on-surface-variant">Camiseta · Bordado / Silk Digital</span>
+            <a href="#orcamento" class="font-label text-xs sm:text-label-lg text-champagne-gold hover:underline inline-flex items-center gap-1">
+              <span>Orçar este modelo</span>
+              <span class="material-symbols-outlined text-sm sm:text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Engenharia Têxtil (Amostras Reais com Lupa Interativa) -->
+    <section id="tecidos" class="max-w-5xl mx-auto px-page-margin py-8 sm:py-section-lg flex flex-col gap-4 sm:gap-8">
+      <div>
+        <span class="font-tech-mono text-[10px] sm:text-xs text-champagne-gold uppercase tracking-[0.2em] block mb-1">MATÉRIA-PRIMA SELECIONADA</span>
+        <h2 class="font-tech-display text-2xl sm:text-4xl text-on-background leading-tight">
+          <span class="font-semibold text-white/95">Tecidos reais com </span>
+          <span class="thread-line text-emerald-grad">textura ampliada</span>
+        </h2>
+        <p class="font-body font-light text-xs sm:text-sm text-on-surface-variant mt-1">
+          Passe o cursor ou deslize o dedo sobre a amostra para inspecionar a trama com a lupa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
+        <article class="scroll-fade fabric-card-slow h-full rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-champagne-gold/40 p-2.5 sm:p-4 flex flex-col gap-2.5">
+          <div class="swatch-box h-24 sm:h-32 rounded-xl border border-white/15" data-swatch="catalog-assets/tecido_pv.jpg">
+            <img src="catalog-assets/tecido_pv.jpg" alt="Amostra real Malha PV Anti-Pilling" class="swatch-photo w-full h-full object-cover">
+            <svg class="weave-overlay w-full h-full" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+              <line class="weave-line" x1="0" y1="24" x2="200" y2="24" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.1s"/>
+              <line class="weave-line" x1="0" y1="54" x2="200" y2="54" stroke="#10B981" stroke-width="1.2" style="transition-delay:0.25s"/>
+              <line class="weave-line" x1="0" y1="84" x2="200" y2="84" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.4s"/>
+              <line class="weave-line" x1="40" y1="0" x2="40" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.2s"/>
+              <line class="weave-line" x1="100" y1="0" x2="100" y2="120" stroke="#E2B857" stroke-width="1.1" style="transition-delay:0.35s"/>
+              <line class="weave-line" x1="160" y1="0" x2="160" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.5s"/>
+            </svg>
+            <div class="loupe-lens" style="left: 72%; top: 52%; background-image: url('catalog-assets/tecido_pv.jpg'); background-size: 260%; background-position: 72% 52%;"></div>
+            <span class="absolute top-2 left-2 rounded-full bg-deep-obsidian/75 backdrop-blur-sm px-2 py-0.5 text-[9px] font-semibold text-champagne-gold border border-white/10">🔍 Lupa 2.6×</span>
+          </div>
+          <header class="flex flex-col gap-0.5">
+            <span class="font-label text-[9px] sm:text-[11px] text-champagne-gold uppercase tracking-wider">67% Poliéster / 33% Viscose</span>
+            <h3 class="font-tech-display text-sm sm:text-lg font-semibold text-on-background">Malha PV Anti-Pilling</h3>
+          </header>
+          <p class="font-body font-light text-xs sm:text-sm text-on-surface-variant">
+            Não faz bolinhas, não encolhe e mantém o caimento após lavagens diárias.
+          </p>
+        </article>
+
+        <article class="scroll-fade scroll-from-right fabric-card-slow h-full rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-champagne-gold/40 p-2.5 sm:p-4 flex flex-col gap-2.5" style="transition-delay: 180ms;">
+          <div class="swatch-box h-24 sm:h-32 rounded-xl border border-white/15" data-swatch="catalog-assets/tecido_helanca.jpg">
+            <img src="catalog-assets/tecido_helanca.jpg" alt="Amostra real Helanca Colegial" class="swatch-photo w-full h-full object-cover">
+            <svg class="weave-overlay w-full h-full" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+              <line class="weave-line" x1="0" y1="24" x2="200" y2="24" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.2s"/>
+              <line class="weave-line" x1="0" y1="54" x2="200" y2="54" stroke="#10B981" stroke-width="1.2" style="transition-delay:0.35s"/>
+              <line class="weave-line" x1="0" y1="84" x2="200" y2="84" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.5s"/>
+              <line class="weave-line" x1="40" y1="0" x2="40" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.3s"/>
+              <line class="weave-line" x1="100" y1="0" x2="100" y2="120" stroke="#E2B857" stroke-width="1.1" style="transition-delay:0.45s"/>
+              <line class="weave-line" x1="160" y1="0" x2="160" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.6s"/>
+            </svg>
+            <div class="loupe-lens" style="left: 72%; top: 52%; background-image: url('catalog-assets/tecido_helanca.jpg'); background-size: 260%; background-position: 72% 52%;"></div>
+            <span class="absolute top-2 left-2 rounded-full bg-deep-obsidian/75 backdrop-blur-sm px-2 py-0.5 text-[9px] font-semibold text-champagne-gold border border-white/10">🔍 Lupa 2.6×</span>
+          </div>
+          <header class="flex flex-col gap-0.5">
+            <span class="font-label text-[9px] sm:text-[11px] text-champagne-gold uppercase tracking-wider">Alta Gramatura</span>
+            <h3 class="font-tech-display text-sm sm:text-lg font-semibold text-on-background">Helanca Colegial</h3>
+          </header>
+          <p class="font-body font-light text-xs sm:text-sm text-on-surface-variant">
+            Secagem rápida e resistência superior a atritos em quadras e pátios.
+          </p>
+        </article>
+
+        <article class="scroll-fade fabric-card-slow h-full rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-champagne-gold/40 p-2.5 sm:p-4 flex flex-col gap-2.5" style="transition-delay: 260ms;">
+          <div class="swatch-box h-24 sm:h-32 rounded-xl border border-white/15" data-swatch="catalog-assets/tecido_moletom.jpg">
+            <img src="catalog-assets/tecido_moletom.jpg" alt="Amostra real Moletom 3 Cabos" class="swatch-photo w-full h-full object-cover">
+            <svg class="weave-overlay w-full h-full" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+              <line class="weave-line" x1="0" y1="24" x2="200" y2="24" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.25s"/>
+              <line class="weave-line" x1="0" y1="54" x2="200" y2="54" stroke="#10B981" stroke-width="1.2" style="transition-delay:0.4s"/>
+              <line class="weave-line" x1="0" y1="84" x2="200" y2="84" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.55s"/>
+              <line class="weave-line" x1="40" y1="0" x2="40" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.35s"/>
+              <line class="weave-line" x1="100" y1="0" x2="100" y2="120" stroke="#E2B857" stroke-width="1.1" style="transition-delay:0.5s"/>
+              <line class="weave-line" x1="160" y1="0" x2="160" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.65s"/>
+            </svg>
+            <div class="loupe-lens" style="left: 72%; top: 52%; background-image: url('catalog-assets/tecido_moletom.jpg'); background-size: 260%; background-position: 72% 52%;"></div>
+            <span class="absolute top-2 left-2 rounded-full bg-deep-obsidian/75 backdrop-blur-sm px-2 py-0.5 text-[9px] font-semibold text-champagne-gold border border-white/10">🔍 Lupa 2.6×</span>
+          </div>
+          <header class="flex flex-col gap-0.5">
+            <span class="font-label text-[9px] sm:text-[11px] text-champagne-gold uppercase tracking-wider">Interior Flanelado</span>
+            <h3 class="font-tech-display text-sm sm:text-lg font-semibold text-on-background">Moletom 3 Cabos</h3>
+          </header>
+          <p class="font-body font-light text-xs sm:text-sm text-on-surface-variant">
+            Conforto térmico macio por dentro com ribana firme nos punhos e gola.
+          </p>
+        </article>
+
+        <article class="scroll-fade scroll-from-right fabric-card-slow h-full rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 hover:border-champagne-gold/40 p-2.5 sm:p-4 flex flex-col gap-2.5" style="transition-delay: 360ms;">
+          <div class="swatch-box h-24 sm:h-32 rounded-xl border border-white/15" data-swatch="catalog-assets/tecido_algodao.jpg">
+            <img src="catalog-assets/tecido_algodao.jpg" alt="Amostra real Algodão Penteado 30.1" class="swatch-photo w-full h-full object-cover">
+            <svg class="weave-overlay w-full h-full" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
+              <line class="weave-line" x1="0" y1="24" x2="200" y2="24" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.35s"/>
+              <line class="weave-line" x1="0" y1="54" x2="200" y2="54" stroke="#10B981" stroke-width="1.2" style="transition-delay:0.5s"/>
+              <line class="weave-line" x1="0" y1="84" x2="200" y2="84" stroke="#E2B857" stroke-width="1.2" style="transition-delay:0.65s"/>
+              <line class="weave-line" x1="40" y1="0" x2="40" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.45s"/>
+              <line class="weave-line" x1="100" y1="0" x2="100" y2="120" stroke="#E2B857" stroke-width="1.1" style="transition-delay:0.6s"/>
+              <line class="weave-line" x1="160" y1="0" x2="160" y2="120" stroke="#10B981" stroke-width="1.1" style="transition-delay:0.75s"/>
+            </svg>
+            <div class="loupe-lens" style="left: 72%; top: 52%; background-image: url('catalog-assets/tecido_algodao.jpg'); background-size: 260%; background-position: 72% 52%;"></div>
+            <span class="absolute top-2 left-2 rounded-full bg-deep-obsidian/75 backdrop-blur-sm px-2 py-0.5 text-[9px] font-semibold text-champagne-gold border border-white/10">🔍 Lupa 2.6×</span>
+          </div>
+          <header class="flex flex-col gap-0.5">
+            <span class="font-label text-[9px] sm:text-[11px] text-champagne-gold uppercase tracking-wider">Fibra Natural 30.1</span>
+            <h3 class="font-tech-display text-sm sm:text-lg font-semibold text-on-background">Algodão Penteado</h3>
+          </header>
+          <p class="font-body font-light text-xs sm:text-sm text-on-surface-variant">
+            Toque natural macio e alta respirabilidade para uso prolongado.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Seção de Conversão / Orçamento WhatsApp -->
+    <section id="orcamento" class="max-w-5xl mx-auto px-page-margin pt-6 pb-20 sm:pt-section-sm sm:pb-24">
+      <div class="scroll-fade rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/15 p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-2.5 sm:gap-4">
+          <span class="font-tech-mono text-[10px] sm:text-xs text-emerald-signal uppercase tracking-[0.18em]">ATENDIMENTO // DIRETO B2B</span>
+          <h2 class="font-tech-display text-2xl sm:text-4xl text-on-background leading-tight">
+            <span class="font-light text-white/95">Solicite o orçamento</span>
+            <span class="font-bold text-emerald-grad block">para o próximo ano letivo</span>
+          </h2>
+          <p class="font-body text-xs sm:text-body-md text-on-surface-variant text-pretty">
+            Preencha os dados da instituição para iniciar o atendimento imediato no WhatsApp ou consulte nosso catálogo técnico.
+          </p>
+
+          <div class="flex flex-wrap sm:flex-col gap-x-4 gap-y-1.5 pt-1">
+            <div class="flex items-center gap-1.5 text-on-surface">
+              <span class="material-symbols-outlined text-emerald-signal text-base sm:text-lg" aria-hidden="true">check_circle</span>
+              <span class="font-body text-xs sm:text-body-md">Grade 2 ao G3</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-on-surface">
+              <span class="material-symbols-outlined text-emerald-signal text-base sm:text-lg" aria-hidden="true">check_circle</span>
+              <span class="font-body text-xs sm:text-body-md">Entrega todo o Brasil</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="quote-form" class="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-xs sm:text-label-lg text-on-background">Nome da Escola</span>
+            <input id="input-escola" type="text" required placeholder="Colégio Horizonte" class="w-full rounded-md bg-surface-container-low/50 border border-outline text-on-background placeholder:text-on-surface-variant px-3 py-2.5 sm:px-4 sm:py-3 font-body text-xs sm:text-body-md focus:border-emerald-signal focus:ring-1 focus:ring-emerald-signal focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-xs sm:text-label-lg text-on-background">Nome e Cargo</span>
+            <input id="input-contato" type="text" required placeholder="Marina · Diretora" class="w-full rounded-md bg-surface-container-low/50 border border-outline text-on-background placeholder:text-on-surface-variant px-3 py-2.5 sm:px-4 sm:py-3 font-body text-xs sm:text-body-md focus:border-emerald-signal focus:ring-1 focus:ring-emerald-signal focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-xs sm:text-label-lg text-on-background">Cidade / UF</span>
+            <input id="input-cidade" type="text" required placeholder="Campinas / SP" class="w-full rounded-md bg-surface-container-low/50 border border-outline text-on-background placeholder:text-on-surface-variant px-3 py-2.5 sm:px-4 sm:py-3 font-body text-xs sm:text-body-md focus:border-emerald-signal focus:ring-1 focus:ring-emerald-signal focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-xs sm:text-label-lg text-on-background">Qtd. alunos</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-2.5 sm:left-3.5 text-emerald-signal text-base sm:text-lg pointer-events-none" aria-hidden="true">groups</span>
+              <input id="input-alunos" type="number" inputmode="numeric" required placeholder="450" class="w-full rounded-md bg-surface-container-low/50 border border-outline text-on-background placeholder:text-on-surface-variant pl-8 sm:pl-11 pr-2.5 sm:pr-4 py-2.5 sm:py-3 font-body text-xs sm:text-body-md tabular-nums focus:border-emerald-signal focus:ring-1 focus:ring-emerald-signal focus:outline-none">
+            </div>
+          </label>
+
+          <div class="col-span-2 grid grid-cols-2 gap-2 sm:gap-3 pt-1">
+            <button type="submit" class="inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full bg-white/[0.12] hover:bg-white/[0.20] backdrop-blur-md text-white border border-white/25 hover:border-champagne-gold/50 px-2 sm:px-4 py-3 font-label text-xs sm:text-label-lg transition-all duration-state-change">
+              <span class="material-symbols-outlined text-base sm:text-lg shrink-0 text-emerald-signal" aria-hidden="true">chat</span>
+              <span>Enviar WhatsApp</span>
+            </button>
+
+            <a href="Apresentacao_Uniformes_INOVE.pdf" download class="inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full bg-transparent hover:bg-white/[0.06] text-white/75 hover:text-champagne-gold border border-white/15 px-2 sm:px-4 py-3 font-label text-xs sm:text-label-lg transition-all duration-state-change">
+              <span class="material-symbols-outlined text-base sm:text-lg shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <span>Catálogo PDF</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="max-w-5xl mx-auto px-page-margin py-8 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-headline text-label-lg text-on-background">INOVE Confecção e Estamparia</span>
+      <span class="font-body text-label-sm text-on-surface-variant">Uniformes Escolares B2B · Fabricação 100% Própria</span>
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="#orcamento" aria-label="Falar com consultor INOVE no WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container/85 hover:bg-emerald-signal/20 backdrop-blur-xl text-emerald-signal border border-emerald-signal/40 shadow-lg transition-all duration-state-change hover:scale-105">
+    <span class="material-symbols-outlined text-xl" aria-hidden="true">chat</span>
+  </a>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    (function () {
+      // 1. Slow-motion continuous background video (independent of scroll)
+      var video = document.getElementById('bg-production-video');
+      if (video) {
+        var applySlowRate = function () {
+          try {
+            video.playbackRate = 0.55;
+          } catch (e) {}
+        };
+        video.addEventListener('loadedmetadata', applySlowRate);
+        video.addEventListener('play', applySlowRate);
+        applySlowRate();
+        video.play().catch(function () {});
+      }
+
+      // 2. Kinetic words & solid thread-sweep reveal on scroll
+      document.querySelectorAll('.kinetic-text').forEach(function (p) {
+        var words = p.textContent.trim().split(/\s+/);
+        p.innerHTML = words.map(function (w, i) {
+          return '<span class="kinetic-word" style="transition-delay:' + (i * 75) + 'ms">' + w + '</span>';
+        }).join(' ');
+      });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var el = entry.target;
+              el.classList.add('is-revealed', 'is-visible', 'is-stitched');
+              el.querySelectorAll('.thread-line').forEach(function (tl) {
+                tl.classList.add('is-stitched', 'is-writing');
+                setTimeout(function () { tl.classList.remove('is-writing'); }, 2400);
+              });
+              observer.unobserve(el);
+            }
+          });
+        }, { threshold: 0.05 });
+
+        document.querySelectorAll('.kinetic-card, .scroll-fade, h1, h2').forEach(function (el) { observer.observe(el); });
+      } else {
+        document.querySelectorAll('.kinetic-card, .scroll-fade, h1, h2, .thread-line').forEach(function (el) { el.classList.add('is-revealed', 'is-visible', 'is-stitched'); });
+      }
+
+      // Guarantee thread-lines & cards reveal on scroll even on fast wheel/mobile jumps
+      function checkVisibleOnScroll() {
+        var vh = window.innerHeight || 800;
+        document.querySelectorAll('.kinetic-card, .scroll-fade, h1, h2').forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.96 && rect.bottom > 0) {
+            el.classList.add('is-revealed', 'is-visible', 'is-stitched');
+            el.querySelectorAll('.thread-line').forEach(function (tl) { tl.classList.add('is-stitched'); });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkVisibleOnScroll, { passive: true });
+      requestAnimationFrame(checkVisibleOnScroll);
+
+      // 3. Interactive Fitting Room: Transparent 3D Cutout Assets + Hover 3D Tilt
+      var garmentMap = {
+        camiseta: { src: 'catalog-assets/studio_camiseta_3d.png', label: 'Camiseta · Bordado / Silk Digital', pos: { top: '33%', left: '60%' } },
+        jaqueta: { src: 'catalog-assets/studio_jaqueta_3d.png', label: 'Jaqueta · Bordado / Silk Digital', pos: { top: '35%', left: '62%' } },
+        moletom: { src: 'catalog-assets/moletom_capuz.png', label: 'Moletom · Bordado / Silk Digital', pos: { top: '39%', left: '60%' } },
+        regata: { src: 'catalog-assets/regata_masc.png', label: 'Regata · Bordado / Silk Digital', pos: { top: '33%', left: '60%' } }
+      };
+
+      var stage3d = document.getElementById('garment-3d-stage');
+      var tiltWrap = document.getElementById('garment-tilt-wrap');
+      if (stage3d && tiltWrap) {
+        stage3d.addEventListener('mousemove', function (e) {
+          var rect = stage3d.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltWrap.style.animation = 'none';
+          tiltWrap.style.transform = 'rotateY(' + (x * 20) + 'deg) rotateX(' + (-y * 14) + 'deg) scale(1.03)';
+        });
+        stage3d.addEventListener('mouseleave', function () {
+          tiltWrap.style.transform = '';
+          tiltWrap.style.animation = '';
+        });
+      }
+
+      var selectedGarment = 'Camiseta';
+      var selectedCrest = 'Horizonte';
+
+      var garmentTabs = document.querySelectorAll('.garment-tab');
+      var previewImg = document.getElementById('garment-preview-img');
+      var activeLabel = document.getElementById('garment-active-label');
+      var crestOverlay = document.getElementById('crest-overlay');
+
+      garmentTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-garment');
+          garmentTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+
+          if (garmentMap[key] && previewImg && activeLabel) {
+            previewImg.src = garmentMap[key].src;
+            activeLabel.textContent = garmentMap[key].label;
+            selectedGarment = tab.textContent.trim();
+            if (crestOverlay) {
+              crestOverlay.style.top = garmentMap[key].pos.top;
+              crestOverlay.style.left = garmentMap[key].pos.left;
+            }
+          }
+        });
+      });
+
+      // 4. Photorealistic Embroidered Crests & Upload
+      var crestButtons = document.querySelectorAll('.crest-btn');
+      var crestPatchImg = document.getElementById('crest-patch-img');
+      var uploadInput = document.getElementById('logo-upload-input');
+      var crestPatchMap = {
+        horizonte: 'catalog-assets/crest_horizonte.png',
+        aurora: 'catalog-assets/crest_aurora.png',
+        none: ''
+      };
+
+      crestButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-crest');
+          selectedCrest = key;
+          if (crestPatchImg && crestOverlay) {
+            if (key === 'none') {
+              crestOverlay.classList.add('hidden');
+            } else {
+              crestPatchImg.src = crestPatchMap[key] || crestPatchMap.horizonte;
+              crestOverlay.classList.remove('hidden');
+            }
+          }
+
+          crestButtons.forEach(function (b) {
+            b.classList.remove('border-emerald-signal', 'bg-surface-container/55');
+            b.classList.add('border-outline-variant', 'bg-surface-container/35');
+          });
+          btn.classList.add('border-emerald-signal', 'bg-surface-container/55');
+          btn.classList.remove('border-outline-variant', 'bg-surface-container/35');
+        });
+      });
+
+      if (uploadInput) {
+        uploadInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            selectedCrest = 'Logo própria da escola';
+            if (crestPatchImg && crestOverlay) {
+              crestPatchImg.src = ev.target.result;
+              crestOverlay.classList.remove('hidden');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 5. Real WhatsApp Form
+      var quoteForm = document.getElementById('quote-form');
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var waNumber = (window.UNIFORME_SUPABASE && window.UNIFORME_SUPABASE.COMPANY_WHATSAPP) || '5511970281754';
+          var escola = document.getElementById('input-escola').value.trim();
+          var contato = document.getElementById('input-contato').value.trim();
+          var cidade = document.getElementById('input-cidade').value.trim();
+          var alunos = document.getElementById('input-alunos').value.trim();
+          var msg = 'Olá INOVE! Sou ' + contato + ' da escola ' + escola + ' (' + cidade + ').\n'
+            + '• Estimativa: ' + alunos + ' alunos\n'
+            + '• Modelo testado no provador: ' + selectedGarment + ' (' + selectedCrest + ')\n'
+            + 'Gostaria de um orçamento B2B.';
+          window.open('https://wa.me/' + encodeURIComponent(waNumber) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        });
+      }
+      // 6. Interactive Fabric Loupe (mouse + touch)
+      document.querySelectorAll('.swatch-box').forEach(function (box) {
+        var lens = box.querySelector('.loupe-lens');
+        if (!lens) return;
+        function moveLoupe(clientX, clientY) {
+          var rect = box.getBoundingClientRect();
+          var xPct = Math.min(95, Math.max(5, ((clientX - rect.left) / rect.width) * 100));
+          var yPct = Math.min(95, Math.max(5, ((clientY - rect.top) / rect.height) * 100));
+          lens.style.left = xPct + '%';
+          lens.style.top = yPct + '%';
+          lens.style.backgroundPosition = xPct + '% ' + yPct + '%';
+        }
+        box.addEventListener('mousemove', function (e) { moveLoupe(e.clientX, e.clientY); });
+        box.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches[0]) moveLoupe(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+      });
+    })();
+  </script>
+</body></html>
